@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TN AI Assistant</title>
+
+  <style>
+    :root{
+      --bg: #f5f6f8;
+      --white:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --shadow: 0 2px 10px rgba(0,0,0,.08);
+      --sidebar:#0f0f10;
+      --btn:#2f80ed;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .app{display:flex;min-height:100vh;width:100%}
+
+    .sidebar{
+      width:280px;
+      background:var(--sidebar);
+      color:#e5e7eb;
+      padding:14px 12px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      border-right:1px solid rgba(255,255,255,.06);
+    }
+
+    .sb-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:6px 8px;
+    }
+
+    .sb-brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+
+    .sb-logo{
+      width:28px;height:28px;
+      border-radius:8px;
+      background:linear-gradient(135deg,#2f80ed,#7c3aed);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:14px;
+    }
+
+    .sb-collapse{
+      background:transparent;
+      border:0;
+      color:#ffffff;
+      cursor:pointer;
+      font-size:18px;
+      opacity:.9;
+    }
+
+    .sb-section{ padding:0 6px; }
+
+    .sb-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 10px;
+      border-radius:10px;
+      cursor:pointer;
+      user-select:none;
+      color:#e5e7eb;
+      text-decoration:none;
+    }
+    .sb-item:hover{ background:rgba(255,255,255,.06); }
+
+    .sb-item .icon{ width:20px; text-align:center; opacity:.9; }
+
+    .sb-title{
+      padding:10px 10px 8px;
+      font-size:12px;
+      color:#9ca3af;
+      letter-spacing:.2px;
+    }
+
+    .history{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      padding:0 6px 10px;
+      overflow:auto;
+      max-height:60vh;
+    }
+
+    .history .h-item{
+      padding:10px 10px;
+      border-radius:10px;
+      background:rgba(255,255,255,.04);
+      color:#e5e7eb;
+      font-size:14px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .main{ flex:1; display:flex; flex-direction:column; min-width:0; }
+
+    .topbar{
+      height:56px;
+      background:var(--white);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 18px;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .top-left{display:flex;align-items:center;gap:12px;font-weight:700}
+
+    .hamburger{
+      background:transparent;border:0;font-size:22px;cursor:pointer;
+      color:#111827;padding:6px 8px;border-radius:10px;
+    }
+    .hamburger:hover{ background:rgba(0,0,0,.05); }
+
+    .top-right{ display:flex; align-items:center; gap:14px; }
+
+    .login-btn{
+      background:var(--btn);color:#fff;border:0;padding:10px 16px;
+      border-radius:22px;cursor:pointer;font-weight:600;
+      box-shadow: 0 8px 16px rgba(47,128,237,.18);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .login-btn:hover{ filter:brightness(.97); }
+
+    .content{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:28px 18px 60px;
+      text-align:center;
+    }
+
+    .tn-logo{
+      width:110px;
+      height:auto;
+      margin-bottom:14px;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.10));
+    }
+
+    h1{ margin:0; font-size:44px; letter-spacing:.2px; color:#111; }
+    .subtitle{ margin:8px 0 28px; font-size:22px; color:#9ca3af; font-weight:500; }
+
+    .chat-wrap{ width:min(860px, 92%); display:flex; flex-direction:column; align-items:center; gap:16px; }
+
+    .chatbox{
+      width:100%;
+      background:#2b2b2b;
+      border-radius:28px;
+      padding:12px 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      box-shadow: 0 14px 30px rgba(0,0,0,.18);
+    }
+
+    .chat-input{
+      flex:1;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:#fff;
+      font-size:18px;
+      padding:10px 6px;
+    }
+    .chat-input::placeholder{ color:#cbd5e1; }
+
+    .send-btn{
+      width:44px;height:44px;
+      border-radius:50%;
+      border:0;
+      background:#fff;
+      color:#111;
+      cursor:pointer;
+      font-size:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .primary-action{
+      border:1px solid rgba(0,0,0,.18);
+      background:#fff;
+      padding:10px 18px;
+      border-radius:22px;
+      cursor:pointer;
+      font-weight:600;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      color:#111;
+    }
+    .primary-action:hover{ background:#f3f4f6; }
+
+    .footer{ text-align:center; color:#9ca3af; font-size:13px; padding:16px 12px 18px; }
+
+    .sidebar.collapsed{ width:72px; }
+    .sidebar.collapsed .sb-text,
+    .sidebar.collapsed .sb-title,
+    .sidebar.collapsed .history{ display:none; }
+    .sidebar.collapsed .sb-item{ justify-content:center; }
+
+    @media (max-width: 900px){
+      .sidebar{ position:fixed; left:0; top:0; bottom:0; z-index:20; transform:translateX(-100%); transition:.25s; }
+      .sidebar.open{ transform:translateX(0); }
+      h1{ font-size:34px; }
+      .subtitle{ font-size:18px; }
+      .tn-logo{ width:96px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-top">
+        <div class="sb-brand">
+          <div class="sb-logo">TN</div>
+          <span class="sb-text">TN AI Assistant</span>
+        </div>
+        <button class="sb-collapse" id="sbCollapse" title="Collapse">⟷</button>
+      </div>
+
+      <div class="sb-section">
+        <a class="sb-item" href="{{ url_for('index') }}">
+          <span class="icon">🏠</span><span class="sb-text">Home</span>
+        </a>
+        <a class="sb-item" href="{{ url_for('student_page') }}">
+          <span class="icon">🎓</span><span class="sb-text">Student Schemes</span>
+        </a>
+        {% if session.get("user_id") %}
+        <a class="sb-item" href="{{ url_for('logout') }}">
+          <span class="icon">🚪</span><span class="sb-text">Logout</span>
+        </a>
+        {% else %}
+        <a class="sb-item" href="{{ url_for('login_page') }}">
+          <span class="icon">🔑</span><span class="sb-text">Login</span>
+        </a>
+        {% endif %}
+      </div>
+
+      <div class="sb-title">Chart History</div>
+      <div class="history">
+        {% if history and history|length > 0 %}
+          {% for h in history %}
+            <a href="{{ url_for('history_result', history_id=h.id) }}" class="history-item">
+              {{ h.title }}
+            </a>
+          {% endfor %}
+        {% else %}
+          <div class="history-item">No history yet</div>
+        {% endif %}
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+          <div>TN AI Assistant</div>
+        </div>
+
+        <div class="top-right">
+          {% if session.get("user_id") %}
+            <a class="login-btn" href="{{ url_for('student_page') }}">Go to Eligibility</a>
+          {% else %}
+            <a class="login-btn" href="{{ url_for('login_page') }}">Login / Sign up</a>
+          {% endif %}
+        </div>
+      </header>
+
+      <section class="content">
+        <img class="tn-logo" src="{{ url_for('static', filename='images/tn_logo_english.png') }}" alt="Government of Tamil Nadu Logo (English)" />
+        <h1>Government of Tamil Nadu</h1>
+        <div class="subtitle">How can I assist you?</div>
+
+        <!-- Optional query box (posts to /ask if you create that route) -->
+        <div class="chat-wrap">
+          <form class="chatbox" method="GET" action="{{ url_for('login_page') }}">
+            <input class="chat-input" name="query" type="text" placeholder="Ask anything" autocomplete="off" />
+            <button class="send-btn" type="submit" title="Send">➤</button>
+          </form>
+
+          <a class="primary-action" href="{{ url_for('student_page') }}">
+            🎓 View Schemes for Students
+          </a>
+        </div>
+      </section>
+
+      <div class="footer">
+        © 2026 Government of Tamil Nadu. Powered by Tamil Nadu e-Governance Agency (TNeGA).
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const sbCollapse = document.getElementById('sbCollapse');
+    const hamburger = document.getElementById('hamburger');
+
+    sbCollapse.addEventListener('click', () => {
+      if (window.innerWidth > 900) sidebar.classList.toggle('collapsed');
+      else sidebar.classList.toggle('open');
+    });
+
+    hamburger.addEventListener('click', () => {
+      if (window.innerWidth <= 900) sidebar.classList.toggle('open');
+      else sidebar.classList.toggle('collapsed');
+    });
+  </script>
+</body>
+</html>

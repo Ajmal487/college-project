@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Eligibility | TN AI Assistant</title>
+
+<style>
+body{margin:0;font-family:Segoe UI, sans-serif;background:#f5f6f8;}
+.topbar{background:white;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.brand{font-weight:bold;}
+.container{display:flex;justify-content:center;align-items:center;padding:40px 20px;}
+.card{width:700px;background:white;padding:30px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.1);}
+.logo{width:90px;display:block;margin:0 auto 15px auto;}
+h2{text-align:center;margin-bottom:5px;}
+.sub{text-align:center;color:gray;font-size:14px;margin-bottom:25px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.field label{font-size:13px;color:gray;}
+.field input,.field select{width:100%;padding:10px;margin-top:5px;border-radius:10px;border:1px solid #ccc;}
+button{width:100%;margin-top:20px;padding:12px;background:#2f80ed;border:none;color:white;border-radius:10px;font-weight:bold;cursor:pointer;}
+button:hover{background:#2466c5;}
+.error{background:#ffe5e5;color:red;padding:10px;margin-top:10px;border-radius:8px;}
+@media(max-width:700px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="brand">TN AI Assistant</div>
+  <button onclick="window.location.href='{{ url_for('index') }}'">Home</button>
+</div>
+
+<div class="container">
+  <div class="card">
+    <img src="{{ url_for('static', filename='images/tn_logo_english.png') }}" class="logo" alt="Government of Tamil Nadu Logo">
+
+    <h2>Student Eligibility Details</h2>
+    <p class="sub">Enter your details to find eligible Tamil Nadu Government Schemes</p>
+
+    <form method="POST" action="{{ url_for('student_page') }}">
+      <div class="grid">
+        <div class="field">
+          <label>Student Name</label>
+          <input type="text" name="sname" required>
+        </div>
+
+        <div class="field">
+          <label>Education Level</label>
+          <select name="education" required>
+            <option value="">Select</option>
+            <option>School</option>
+            <option>UG</option>
+            <option>PG</option>
+            <option>Diploma</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Community</label>
+          <select name="community" required>
+            <option value="">Select</option>
+            <option>SC</option>
+            <option>ST</option>
+            <option>BC</option>
+            <option>MBC</option>
+            <option>OC</option>
+            <option>Minority</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <select name="gender" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Family Income (Yearly ₹)</label>
+          <input type="number" name="income" required>
+        </div>
+
+        <div class="field">
+          <label>First Graduate</label>
+          <select name="first_grad" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Do you have any physical disability?</label>
+          <select name="disability" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Studied in Government School</label>
+          <select name="govt_school" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+        
+        <div class="field">
+          <label>District (Optional)</label>
+          <input type="text" name="district">
+        </div>
+      </div>
+
+      <button type="submit">Check Eligible Schemes</button>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

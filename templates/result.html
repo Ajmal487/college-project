@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eligible Schemes | TN AI Assistant</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:"Segoe UI", sans-serif;
+      background:#f5f6f8;
+      color:#111827;
+    }
+
+    .topbar{
+      background:#ffffff;
+      height:60px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 20px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .brand{
+      font-size:18px;
+      font-weight:700;
+    }
+
+    .top-actions a{
+      text-decoration:none;
+      padding:10px 15px;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:600;
+      margin-left:10px;
+      display:inline-block;
+    }
+
+    .btn-outline{
+      border:1px solid #cbd5e1;
+      color:#111827;
+      background:#ffffff;
+    }
+
+    .btn-primary{
+      background:#2f80ed;
+      color:white;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px 16px;
+    }
+
+    .card{
+      background:#ffffff;
+      border-radius:16px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      padding:24px;
+      margin-bottom:20px;
+    }
+
+    .logo{
+      width:75px;
+      display:block;
+      margin:0 auto 12px;
+    }
+
+    h2{
+      text-align:center;
+      margin:6px 0 4px;
+      font-size:22px;
+    }
+
+    .sub{
+      text-align:center;
+      color:#6b7280;
+      margin-bottom:20px;
+      font-size:15px;
+    }
+
+    .profile-grid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:12px;
+    }
+
+    .profile-box{
+      background:#eef2ff;
+      border:1px solid #dbeafe;
+      border-radius:12px;
+      padding:12px;
+      font-size:14px;
+    }
+
+    .profile-box b{
+      display:block;
+      font-size:12px;
+      color:#4b5563;
+      margin-bottom:4px;
+    }
+
+    .scheme-card{
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      padding:18px;
+      margin-top:16px;
+      background:#ffffff;
+    }
+
+    .scheme-title{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:12px;
+      color:#1f2937;
+      line-height:1.3;
+    }
+
+    .scheme-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .scheme-field{
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:14px;
+    }
+
+    .scheme-field b{
+      display:block;
+      font-size:12px;
+      color:#475569;
+      margin-bottom:4px;
+    }
+
+    .note-box{
+      margin-top:14px;
+      background:#f9fafb;
+      border-left:4px solid #2f80ed;
+      padding:12px 14px;
+      border-radius:10px;
+      color:#374151;
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .apply-btn{
+      display:inline-block;
+      margin-top:16px;
+      padding:10px 16px;
+      background:#2f80ed;
+      color:#ffffff;
+      text-decoration:none;
+      border-radius:10px;
+      font-weight:600;
+    }
+
+    .apply-btn:hover{
+      background:#2466c5;
+    }
+
+    .empty{
+      text-align:center;
+      color:#6b7280;
+      padding:20px;
+      border:1px dashed #cbd5e1;
+      border-radius:14px;
+      background:#fafafa;
+    }
+
+    @media (max-width:900px){
+      .profile-grid{
+        grid-template-columns:1fr 1fr;
+      }
+      .scheme-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:600px){
+      .profile-grid{
+        grid-template-columns:1fr;
+      }
+      .topbar{
+        flex-direction:column;
+        gap:10px;
+        height:auto;
+        padding:12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">TN AI Assistant</div>
+    <div class="top-actions">
+      <a href="{{ url_for('student_page') }}" class="btn-outline">← Edit Details</a>
+      <a href="{{ url_for('index') }}" class="btn-primary">Home</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/tn_logo_english.png') }}" class="logo" alt="Tamil Nadu Logo">
+      <h2>Eligible Schemes</h2>
+      <p class="sub">Based on your student eligibility details</p>
+
+      <div class="profile-grid">
+        <div class="profile-box"><b>Student Name</b>{{ student["sname"] }}</div>
+        <div class="profile-box"><b>Education</b>{{ student["education"] }}</div>
+        <div class="profile-box"><b>Community</b>{{ student["community"] }}</div>
+        <div class="profile-box"><b>Gender</b>{{ student["gender"] }}</div>
+        <div class="profile-box"><b>Family Income</b>₹ {{ student["income"] }}</div>
+        <div class="profile-box"><b>First Graduate</b>{{ student["first_grad"] }}</div>
+        <div class="profile-box"><b>Disability</b>{{ student["disability"] }}</div>
+        <div class="profile-box"><b>Government School</b>{{ student["govt_school"] }}</div>
+        <div class="profile-box"><b>District</b>{{ student["district"] or "-" }}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Recommended Schemes</h3>
+
+      {% if results|length == 0 %}
+        <div class="empty">
+          No matching schemes found for your details.
+        </div>
+      {% else %}
+        {% for r in results %}
+          <div class="scheme-card">
+            <div class="scheme-title">{{ r.scheme_name or "Scheme Name Not Available" }}</div>
+
+            <div class="scheme-grid">
+              <div class="scheme-field">
+                <b>Benefit</b>
+                {{ r.benefit or "Not available" }}
+              </div>
+
+              <div class="scheme-field">
+                <b>Education Level</b>
+                {{ r.education or "Not available" }}
+              </div>
+
+              <div class="scheme-field">
+                <b>Category</b>
+                {{ r.category or "Not available" }}
+              </div>
+
+              <div class="scheme-field">
+                <b>Gender</b>
+                {{ r.gender or "Not available" }}
+              </div>
+
+              <div class="scheme-field">
+                <b>Max Family Income</b>
+                {{ r.income or "Not available" }}
+              </div>
+
+              <div class="scheme-field">
+                <b>Special Condition</b>
+                {{ r.special_condition or "None" }}
+              </div>
+            </div>
+
+            {% if r.eligibility_note %}
+              <div class="note-box">
+                <b>Eligibility Note:</b><br>
+                {{ r.eligibility_note }}
+              </div>
+            {% endif %}
+
+            {% if r.apply_link %}
+              <a href="{{ r.apply_link }}" target="_blank" class="apply-btn">Apply Now</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+  </div>
+
+</body>
+</html>
